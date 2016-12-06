@@ -1,4 +1,4 @@
-![Parrot](https://raw.githubusercontent.com/avaidyam/Parrot/master/Documentation/images/icon/AppIcon_128x128@2x.png "Parrot")
+[[assets/images/icon/AppIcon_128x128@2x.png]]
 
 # Introduction
 
@@ -6,8 +6,9 @@ Parrot is an extensible cross-platform instant messaging architecture (currently
 
 ----------
 # Images
-![Parrot](https://raw.githubusercontent.com/avaidyam/Parrot/master/Documentation/images/Parrot.png "Parrot")
-![parrot-cli](https://raw.githubusercontent.com/avaidyam/Parrot/master/Documentation/images/parrot-cli.png "parrot-cli")
+[[assets/images/ui/Parrot-Light.png]]
+[[assets/images/ui/Parrot-Dark.png]]
+[[assets/images/ui/Parrot-Theme.png]]
 
 ----------
 # Acknowledgements
