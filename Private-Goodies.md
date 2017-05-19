@@ -43,6 +43,71 @@ WebKit actually exposes some of the private API as SPI headers:
 * [WTF Cocoa SPI](https://github.com/WebKit/webkit/tree/5277f6fb92b0c03958265d24a7692142f7bdeaf8/Source/WTF/wtf/spi/cocoa)
 * [WTF CoreFoundation SPI](https://github.com/WebKit/webkit/tree/5277f6fb92b0c03958265d24a7692142f7bdeaf8/Source/WTF/wtf/spi/cf)
 
+## IPC Pipeline
+
+- *** custom data --> de/coder --> transports --> endpoint
+- custom data: string, number, array, dict, etc.
+- de/coders: pblite, protobuf, plist, xml, json, xpc, msgpack, etc
+- transports: file, port, mach, xpc, tcp, udp, http/s, etc
+- endpoints: com.example.mach_service, google.com/v1/chat/some_function, etc
+
+## Frameworks Reverse Engineering
+
+- XPCService (via NSProxy?)
+- RemoteViews (via CARemoteLayer or IOSurface?)
+- Extensions
+- OAuth
+- Calender
+- Contacts
+- ToneLibrary
+- CoreSuggestions
+- DataDetectors
+- ActivityScheduling
+- PhysicsKit
+- PluginKit
+- ProKit as NSAppearance
+- IDS + IDSFoundation?
+- IMFoundation+SharedUI+etc.
+- Persona/UI
+
+## API to Wrap in Swift
+
+- SMLoginItem
+- SMJobSubmit/SMJobBless
+- SFAuthorization/SFAuthorizationView
+- Keychain/UserDefaults
+- MediaLibrary/FilePicker
+- SecHostSetHostingPort et al
+
+## Accessible Private API:
+
+- NSPopoverColorWell
+- NSPopoverToolbar
+- NSPreferences+Module
+- NSVibrantSplitDividerView
+- NSTexturedComboBox
+- NSSystemInfoPanel
+- NSSecureTextView
+- NS*GestureRecognizer
+- NSLabelView
+- NSKeyboardShortcut
+- NSSpellChecker: showCorrectionBubbleOfType
+- NSVisualEffectView: _currentSaturationMultiplier + _currentBlurRadius
+- _NSWindowAnimator
+- NSDrawerWindow
+- NSWindowScaleAnimation
+- NSCGSWindowBackdrop
+- NSTitlebarFloatingWindow
+- NSWindowFullScreenController
+- _NSWindowTransformAnimation
+- NSWindowController
+- NSWindow
+- NSStatusBarWindow
+- NSWindowAuxiliary
+- NSDocumentRevisionsWindowTransformAnimation
+- NSDocumentRevisionsWindowTransformAnimationGroup
+- NSFullScreenAnimation
+
 # Titlebar Anatomy
 Here's the anatomy of the `NSWindow` titlebar views in some kind of pseudo-visual-code. It can be replicated pretty easily using `NSTitlebarAccessoryViewController`.
 
