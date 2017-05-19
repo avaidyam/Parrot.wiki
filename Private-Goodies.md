@@ -32,6 +32,17 @@ In researching random things for Parrot, here are some frameworks of note:
 * ToneKit/Library
 * ViewBridge
 
+# WebCore SPI List
+WebKit actually exposes some of the private API as SPI headers:
+* [WebCore Mac SPI](https://github.com/WebKit/webkit/tree/5277f6fb92b0c03958265d24a7692142f7bdeaf8/Source/WebCore/platform/spi/mac)
+* [WebCore iOS SPI](https://github.com/WebKit/webkit/tree/5277f6fb92b0c03958265d24a7692142f7bdeaf8/Source/WebCore/platform/spi/ios)
+* [WebCore CoreFoundation SPI](https://github.com/WebKit/webkit/tree/5277f6fb92b0c03958265d24a7692142f7bdeaf8/Source/WebCore/platform/spi/cf)
+* [WebCore CoreGraphics SPI](https://github.com/WebKit/webkit/tree/5277f6fb92b0c03958265d24a7692142f7bdeaf8/Source/WebCore/platform/spi/cg)
+* [WebCore Cocoa SPI](https://github.com/WebKit/webkit/tree/5277f6fb92b0c03958265d24a7692142f7bdeaf8/Source/WebCore/platform/spi/cocoa)
+* [WTF Darwin SPI](https://github.com/WebKit/webkit/tree/5277f6fb92b0c03958265d24a7692142f7bdeaf8/Source/WTF/wtf/spi/darwin)
+* [WTF Cocoa SPI](https://github.com/WebKit/webkit/tree/5277f6fb92b0c03958265d24a7692142f7bdeaf8/Source/WTF/wtf/spi/cocoa)
+* [WTF CoreFoundation SPI](https://github.com/WebKit/webkit/tree/5277f6fb92b0c03958265d24a7692142f7bdeaf8/Source/WTF/wtf/spi/cf)
+
 # Titlebar Anatomy
 Here's the anatomy of the `NSWindow` titlebar views in some kind of pseudo-visual-code. It can be replicated pretty easily using `NSTitlebarAccessoryViewController`.
 
