@@ -1,3 +1,37 @@
+# PrivateFrameworks
+In researching random things for Parrot, here are some frameworks of note:
+* AnnotationKit
+* Assistant+Services
+* Calendar*
+* CharacterPicker
+* Contacts*
+* CoreDuet
+* CoreEmoji
+* CoreNameParser
+* CoreUI*
+* DataDetectors*
+* DuetActivityScheduler
+* EmojiFoundation
+* FlightUtilities
+* IMCore
+* IMFoundation
+* IMSharedUI
+* Intents/Core
+* InternetAccounts
+* Lookup
+* MarkupUI
+* MessagesKit
+* OAuth
+* PersonaKit/UI
+* PhoneNumbers
+* PlugInKit
+* ProKit
+* SafariSafeBrowsing
+* ShareKit/Sharing
+* SpotlightIndex/Daemon
+* ToneKit/Library
+* ViewBridge
+
 # Titlebar Anatomy
 Here's the anatomy of the `NSWindow` titlebar views in some kind of pseudo-visual-code. It can be replicated pretty easily using `NSTitlebarAccessoryViewController`.
 
