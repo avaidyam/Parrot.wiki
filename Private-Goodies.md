@@ -146,19 +146,198 @@ void -[NCNotificationCenterWindowAnimator _setupDockGestureEvents](void * self, 
 There's an internal `NSTextAttachmentCell` for this purpose. It might be useful.
 
 ```
-@interface NSViewTextAttachmentCell : NSTextAttachmentCell
-- (void)releaseView:(id)arg1;
-- (void)removeView:(id)arg1 fromView:(id)arg2 layoutManager:(id)arg3;
-- (void)_helperDeallocatedForView:(id)arg1 layoutManager:(id)arg2;
-- (void)adjustView:(id)arg1 frame:(struct CGRect)arg2 forView:(id)arg3 characterIndex:(unsigned long long)arg4 layoutManager:(id)arg5;
-- (void)addView:(id)arg1 frame:(struct CGRect)arg2 toView:(id)arg3 characterIndex:(unsigned long long)arg4 layoutManager:(id)arg5;
-- (id)viewWithFrame:(struct CGRect)arg1 forView:(id)arg2 characterIndex:(unsigned long long)arg3 layoutManager:(id)arg4;
-- (BOOL)wantsToTrackMouse;
-- (id)viewForCharacterIndex:(unsigned long long)arg1 layoutManager:(id)arg2;
-- (void)drawWithFrame:(struct CGRect)arg1 inView:(id)arg2 characterIndex:(unsigned long long)arg3 layoutManager:(id)arg4;
-- (void)_textAttachmentCellBaseDrawWithFrame:(struct CGRect)arg1 inView:(id)arg2 characterIndex:(unsigned long long)arg3 layoutManager:(id)arg4;
-- (id)helperForView:(id)arg1 layoutManager:(id)arg2 characterIndex:(unsigned long long)arg3;
-@end
+void * -[NSViewTextAttachmentCellHelper initWithView:layoutManager:characterIndex:attachmentCell:](void * self, void * _cmd, void * arg2, void * arg3, unsigned long long arg4, void * arg5) {
+    r15 = arg5;
+    r14 = arg3;
+    r12 = arg2;
+    rbx = [[self super] init];
+    if (rbx != 0x0) {
+            rbx->_view = [r12 retain];
+            rbx->_attachmentCell = [r15 retain];
+            rbx->_layoutManager = r14;
+    }
+    rax = rbx;
+    return rax;
+}
+
+void * -[NSViewTextAttachmentCellHelper view](void * self, void * _cmd) {
+    rax = self->_view;
+    return rax;
+}
+
+void -[NSViewTextAttachmentCellHelper setView:](void * self, void * _cmd, void * arg2) {
+    rbx = arg2;
+    r14 = self;
+    rdi = r14->_view;
+    if (rdi != rbx) {
+            [rdi release];
+            r14->_view = [rbx retain];
+    }
+    return;
+}
+
+void -[NSViewTextAttachmentCellHelper removeView](void * self, void * _cmd) {
+    [self->_attachmentCell _helperDeallocatedForView:self->_view layoutManager:self->_layoutManager];
+    [self->_view release];
+    self->_view = 0x0;
+    return;
+}
+
+void -[NSViewTextAttachmentCellHelper dealloc](void * self, void * _cmd) {
+    rbx = self;
+    if (rbx->_view != 0x0) {
+            [rbx removeView];
+    }
+    [rbx->_attachmentCell release];
+    [[rbx super] dealloc];
+    return;
+}
+
+void * -[NSViewTextAttachmentCell helperForView:layoutManager:characterIndex:](void * self, void * _cmd, void * arg2, void * arg3, unsigned long long arg4) {
+    rax = [[[NSViewTextAttachmentCellHelper alloc] initWithView:arg2 layoutManager:arg3 characterIndex:arg4 attachmentCell:self] autorelease];
+    return rax;
+}
+
+void -[NSViewTextAttachmentCell _textAttachmentCellBaseDrawWithFrame:inView:characterIndex:layoutManager:](void * self, void * _cmd, struct CGRect arg2, void * arg3, unsigned long long arg4, void * arg5) {
+    [[self super] drawWithFrame:arg2 inView:arg3 characterIndex:arg4 layoutManager:arg5];
+    return;
+}
+
+void -[NSViewTextAttachmentCell drawWithFrame:inView:characterIndex:layoutManager:](void * self, void * _cmd, struct CGRect arg2, void * arg3, unsigned long long arg4, void * arg5) {
+    r9 = arg5;
+    r12 = arg4;
+    var_-64 = arg3;
+    r14 = arg2;
+    r13 = self;
+    rbx = arg_0;
+    if ([r14 isKindOfClass:[NSTextView class]] != 0x0) {
+            rbx = [r13 viewForCharacterIndex:var_-64 layoutManager:r12];
+            r15 = r12;
+            if (rbx != 0x0) {
+                    r12 = r15;
+                    r15 = [rbx superview];
+                    if (r15 != r14) {
+                            if ([r14 layoutManager] == r12) {
+                                    var_-72 = r14;
+                                    if (r15 != 0x0) {
+                                            [r13 removeView:rbx fromView:r15 layoutManager:r12];
+                                    }
+                                    [r13 releaseView:0x0];
+                                    r14 = arg_0;
+                                    rax = *r14;
+                                    stack[2048] = rax;
+                                    r15 = var_-64;
+                                    rax = [r13 viewWithFrame:var_-72 forView:r15 characterIndex:r12 layoutManager:r9];
+                                    r8 = _objc_msgSend;
+                                    rbx = 0x0;
+                                    if (rax != 0x0) {
+                                            rbx = rax;
+                                            rax = (r8)(r12, @selector(temporaryAttributesAtCharacterIndex:effectiveRange:), r15, 0x0, r8);
+                                            rax = (r8)(rax, @selector(objectForKey:), @"NSViewTextAttachmentCellHelper", 0x0, r8);
+                                            (r8)(rax, @selector(setView:), rbx, 0x0, r8);
+                                            stack[2051] = *(r14 + 0x18);
+                                            stack[2050] = *(r14 + 0x10);
+                                            stack[2048] = *r14;
+                                            (r8)(r13, @selector(addView:frame:toView:characterIndex:layoutManager:), rbx, var_-72, r15, r12, stack[2048], *(r14 + 0x8), stack[2050], stack[2051]);
+                                    }
+                            }
+                    }
+                    else {
+                            rax = *arg_0;
+                            stack[2048] = rax;
+                            [r13 adjustView:rbx frame:r14 forView:var_-64 characterIndex:r12 layoutManager:stack[2048]];
+                    }
+            }
+            else {
+                    rax = *arg_0;
+                    stack[2048] = rax;
+                    rax = [r13 viewWithFrame:r14 forView:var_-64 characterIndex:r15 layoutManager:r9];
+                    rbx = 0x0;
+                    r12 = r13;
+                    if (rax != 0x0) {
+                            r13 = rax;
+                            rax = [NSDictionary dictionaryWithObjectsAndKeys:[r12 helperForView:r13 layoutManager:r15 characterIndex:var_-64]];
+                            [r15 addTemporaryAttributes:rax forCharacterRange:var_-64];
+                            rax = *arg_0;
+                            stack[2048] = rax;
+                            [r12 addView:r13 frame:r14 toView:var_-64 characterIndex:r15 layoutManager:stack[2048]];
+                            rbx = r13;
+                    }
+            }
+            [rbx displayIgnoringOpacity];
+    }
+    else {
+            rax = *rbx;
+            stack[2048] = rax;
+            [[r13 super] drawWithFrame:r14 inView:var_-64 characterIndex:r12 layoutManager:r9];
+    }
+    return;
+}
+
+void * -[NSViewTextAttachmentCell viewForCharacterIndex:layoutManager:](void * self, void * _cmd, unsigned long long arg2, void * arg3) {
+    rax = [arg3 temporaryAttributesAtCharacterIndex:arg2 effectiveRange:0x0];
+    rax = [rax objectForKey:@"NSViewTextAttachmentCellHelper"];
+    if (rax != 0x0) {
+            rax = [rax view];
+    }
+    else {
+            rax = 0x0;
+    }
+    return rax;
+}
+
+char -[NSViewTextAttachmentCell wantsToTrackMouse](void * self, void * _cmd) {
+    return 0x1;
+}
+
+void * -[NSViewTextAttachmentCell viewWithFrame:forView:characterIndex:layoutManager:](void * self, void * _cmd, struct CGRect arg2, void * arg3, unsigned long long arg4, void * arg5) {
+    rax = [NSViewTextAttachmentCell class];
+    NSRequestConcreteImplementation(self, _cmd, rax);
+    return 0x0;
+}
+
+void -[NSViewTextAttachmentCell addView:frame:toView:characterIndex:layoutManager:](void * self, void * _cmd, void * arg2, struct CGRect arg3, void * arg4, unsigned long long arg5, void * arg6) {
+    [arg2 setFrame:rdx, rcx];
+    [arg3 addSubview:arg2];
+    return;
+}
+
+void -[NSViewTextAttachmentCell adjustView:frame:forView:characterIndex:layoutManager:](void * self, void * _cmd, void * arg2, struct CGRect arg3, void * arg4, unsigned long long arg5, void * arg6) {
+    [arg2 setFrame:rdx, arg3];
+    return;
+}
+
+void -[NSViewTextAttachmentCell _helperDeallocatedForView:layoutManager:](void * self, void * _cmd, void * arg2, void * arg3) {
+    r15 = arg3;
+    rbx = arg2;
+    r14 = self;
+    if (rbx != 0x0) {
+            rax = [rbx superview];
+            if (rax != 0x0) {
+                    [r14 removeView:rbx fromView:rax layoutManager:r15];
+            }
+            rdi = r14;
+            rdx = rbx;
+            [rdi releaseView:rdx];
+    }
+    return;
+}
+
+void -[NSViewTextAttachmentCell removeView:fromView:layoutManager:](void * self, void * _cmd, void * arg2, void * arg3, void * arg4) {
+    rbx = CFRunLoopGetMain();
+    CFRunLoopPerformBlock(rbx, *_kCFRunLoopCommonModes, __NSConcreteStackBlock);
+    CFRunLoopWakeUp(rbx);
+    return;
+}
+
+function ___62-[NSViewTextAttachmentCell removeView:fromView:layoutManager:]_block_invoke {
+    rax = [*(rdi + 0x20) removeFromSuperview];
+    return rax;
+}
+
+function -[NSViewTextAttachmentCell releaseView:] {
+    return rax;
+}
 ```
 
 # `NSMachBootstrapServer`
