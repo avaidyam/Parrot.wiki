@@ -142,204 +142,6 @@ void -[NCNotificationCenterWindowAnimator _setupDockGestureEvents](void * self, 
 }
 ```
 
-# Inserting a view into an `NSTextView`
-There's an internal `NSTextAttachmentCell` for this purpose. It might be useful.
-
-```
-void * -[NSViewTextAttachmentCellHelper initWithView:layoutManager:characterIndex:attachmentCell:](void * self, void * _cmd, void * arg2, void * arg3, unsigned long long arg4, void * arg5) {
-    r15 = arg5;
-    r14 = arg3;
-    r12 = arg2;
-    rbx = [[self super] init];
-    if (rbx != 0x0) {
-            rbx->_view = [r12 retain];
-            rbx->_attachmentCell = [r15 retain];
-            rbx->_layoutManager = r14;
-    }
-    rax = rbx;
-    return rax;
-}
-
-void * -[NSViewTextAttachmentCellHelper view](void * self, void * _cmd) {
-    rax = self->_view;
-    return rax;
-}
-
-void -[NSViewTextAttachmentCellHelper setView:](void * self, void * _cmd, void * arg2) {
-    rbx = arg2;
-    r14 = self;
-    rdi = r14->_view;
-    if (rdi != rbx) {
-            [rdi release];
-            r14->_view = [rbx retain];
-    }
-    return;
-}
-
-void -[NSViewTextAttachmentCellHelper removeView](void * self, void * _cmd) {
-    [self->_attachmentCell _helperDeallocatedForView:self->_view layoutManager:self->_layoutManager];
-    [self->_view release];
-    self->_view = 0x0;
-    return;
-}
-
-void -[NSViewTextAttachmentCellHelper dealloc](void * self, void * _cmd) {
-    rbx = self;
-    if (rbx->_view != 0x0) {
-            [rbx removeView];
-    }
-    [rbx->_attachmentCell release];
-    [[rbx super] dealloc];
-    return;
-}
-
-void * -[NSViewTextAttachmentCell helperForView:layoutManager:characterIndex:](void * self, void * _cmd, void * arg2, void * arg3, unsigned long long arg4) {
-    rax = [[[NSViewTextAttachmentCellHelper alloc] initWithView:arg2 layoutManager:arg3 characterIndex:arg4 attachmentCell:self] autorelease];
-    return rax;
-}
-
-void -[NSViewTextAttachmentCell _textAttachmentCellBaseDrawWithFrame:inView:characterIndex:layoutManager:](void * self, void * _cmd, struct CGRect arg2, void * arg3, unsigned long long arg4, void * arg5) {
-    [[self super] drawWithFrame:arg2 inView:arg3 characterIndex:arg4 layoutManager:arg5];
-    return;
-}
-
-void -[NSViewTextAttachmentCell drawWithFrame:inView:characterIndex:layoutManager:](void * self, void * _cmd, struct CGRect arg2, void * arg3, unsigned long long arg4, void * arg5) {
-    r9 = arg5;
-    r12 = arg4;
-    var_-64 = arg3;
-    r14 = arg2;
-    r13 = self;
-    rbx = arg_0;
-    if ([r14 isKindOfClass:[NSTextView class]] != 0x0) {
-            rbx = [r13 viewForCharacterIndex:var_-64 layoutManager:r12];
-            r15 = r12;
-            if (rbx != 0x0) {
-                    r12 = r15;
-                    r15 = [rbx superview];
-                    if (r15 != r14) {
-                            if ([r14 layoutManager] == r12) {
-                                    var_-72 = r14;
-                                    if (r15 != 0x0) {
-                                            [r13 removeView:rbx fromView:r15 layoutManager:r12];
-                                    }
-                                    [r13 releaseView:0x0];
-                                    r14 = arg_0;
-                                    rax = *r14;
-                                    stack[2048] = rax;
-                                    r15 = var_-64;
-                                    rax = [r13 viewWithFrame:var_-72 forView:r15 characterIndex:r12 layoutManager:r9];
-                                    r8 = _objc_msgSend;
-                                    rbx = 0x0;
-                                    if (rax != 0x0) {
-                                            rbx = rax;
-                                            rax = (r8)(r12, @selector(temporaryAttributesAtCharacterIndex:effectiveRange:), r15, 0x0, r8);
-                                            rax = (r8)(rax, @selector(objectForKey:), @"NSViewTextAttachmentCellHelper", 0x0, r8);
-                                            (r8)(rax, @selector(setView:), rbx, 0x0, r8);
-                                            stack[2051] = *(r14 + 0x18);
-                                            stack[2050] = *(r14 + 0x10);
-                                            stack[2048] = *r14;
-                                            (r8)(r13, @selector(addView:frame:toView:characterIndex:layoutManager:), rbx, var_-72, r15, r12, stack[2048], *(r14 + 0x8), stack[2050], stack[2051]);
-                                    }
-                            }
-                    }
-                    else {
-                            rax = *arg_0;
-                            stack[2048] = rax;
-                            [r13 adjustView:rbx frame:r14 forView:var_-64 characterIndex:r12 layoutManager:stack[2048]];
-                    }
-            }
-            else {
-                    rax = *arg_0;
-                    stack[2048] = rax;
-                    rax = [r13 viewWithFrame:r14 forView:var_-64 characterIndex:r15 layoutManager:r9];
-                    rbx = 0x0;
-                    r12 = r13;
-                    if (rax != 0x0) {
-                            r13 = rax;
-                            rax = [NSDictionary dictionaryWithObjectsAndKeys:[r12 helperForView:r13 layoutManager:r15 characterIndex:var_-64]];
-                            [r15 addTemporaryAttributes:rax forCharacterRange:var_-64];
-                            rax = *arg_0;
-                            stack[2048] = rax;
-                            [r12 addView:r13 frame:r14 toView:var_-64 characterIndex:r15 layoutManager:stack[2048]];
-                            rbx = r13;
-                    }
-            }
-            [rbx displayIgnoringOpacity];
-    }
-    else {
-            rax = *rbx;
-            stack[2048] = rax;
-            [[r13 super] drawWithFrame:r14 inView:var_-64 characterIndex:r12 layoutManager:r9];
-    }
-    return;
-}
-
-void * -[NSViewTextAttachmentCell viewForCharacterIndex:layoutManager:](void * self, void * _cmd, unsigned long long arg2, void * arg3) {
-    rax = [arg3 temporaryAttributesAtCharacterIndex:arg2 effectiveRange:0x0];
-    rax = [rax objectForKey:@"NSViewTextAttachmentCellHelper"];
-    if (rax != 0x0) {
-            rax = [rax view];
-    }
-    else {
-            rax = 0x0;
-    }
-    return rax;
-}
-
-char -[NSViewTextAttachmentCell wantsToTrackMouse](void * self, void * _cmd) {
-    return 0x1;
-}
-
-void * -[NSViewTextAttachmentCell viewWithFrame:forView:characterIndex:layoutManager:](void * self, void * _cmd, struct CGRect arg2, void * arg3, unsigned long long arg4, void * arg5) {
-    rax = [NSViewTextAttachmentCell class];
-    NSRequestConcreteImplementation(self, _cmd, rax);
-    return 0x0;
-}
-
-void -[NSViewTextAttachmentCell addView:frame:toView:characterIndex:layoutManager:](void * self, void * _cmd, void * arg2, struct CGRect arg3, void * arg4, unsigned long long arg5, void * arg6) {
-    [arg2 setFrame:rdx, rcx];
-    [arg3 addSubview:arg2];
-    return;
-}
-
-void -[NSViewTextAttachmentCell adjustView:frame:forView:characterIndex:layoutManager:](void * self, void * _cmd, void * arg2, struct CGRect arg3, void * arg4, unsigned long long arg5, void * arg6) {
-    [arg2 setFrame:rdx, arg3];
-    return;
-}
-
-void -[NSViewTextAttachmentCell _helperDeallocatedForView:layoutManager:](void * self, void * _cmd, void * arg2, void * arg3) {
-    r15 = arg3;
-    rbx = arg2;
-    r14 = self;
-    if (rbx != 0x0) {
-            rax = [rbx superview];
-            if (rax != 0x0) {
-                    [r14 removeView:rbx fromView:rax layoutManager:r15];
-            }
-            rdi = r14;
-            rdx = rbx;
-            [rdi releaseView:rdx];
-    }
-    return;
-}
-
-void -[NSViewTextAttachmentCell removeView:fromView:layoutManager:](void * self, void * _cmd, void * arg2, void * arg3, void * arg4) {
-    rbx = CFRunLoopGetMain();
-    CFRunLoopPerformBlock(rbx, *_kCFRunLoopCommonModes, __NSConcreteStackBlock);
-    CFRunLoopWakeUp(rbx);
-    return;
-}
-
-function ___62-[NSViewTextAttachmentCell removeView:fromView:layoutManager:]_block_invoke {
-    rax = [*(rdi + 0x20) removeFromSuperview];
-    return rax;
-}
-
-function -[NSViewTextAttachmentCell releaseView:] {
-    return rax;
-}
-```
-
 # `NSMachBootstrapServer`
 In case you don't like XPC activities, there's an interface to the bootstrap server.
 
@@ -809,73 +611,35 @@ void * -[NSPulseGestureRecognizer _desiredPressureBehavior](void * self, void * 
 # Notification Center UX
 In Sierra, the new Notification Center look is produced by the following code:
 ```
-void -[NCMaterialLayer _buildLayerTree](void * self, void * _cmd) {
-    var_30 = *___stack_chk_guard;
-    [self setAllowsGroupBlending:0x0];
-    [self setAllowsEdgeAntialiasing:0x0];
-    [self setMasksToBounds:0x1];
-    rax = __createBackdropLayer();
-    rax = [rax retain];
-    rdi = self->_backdropLayer;
-    self->_backdropLayer = rax;
-    [rdi release];
-    rax = [CALayer new];
-    rdi = self->_tintLayer;
-    self->_tintLayer = rax;
-    [rdi release];
-    [self->_tintLayer setName:@"tint"];
-    [self->_backdropLayer setEdgeAntialiasingMask:0x0];
-    var_40 = self->_backdropLayer;
-    r14 = [[NSArray arrayWithObjects:var_40 count:0x2] retain];
-    [self setSublayers:r14];
-    [r14 release];
-    if (*___stack_chk_guard != var_30) {
-            __stack_chk_fail();
-    }
-    return;
+- (void)_buildLayerTree {
+    self.allowsGroupBlending = NO;
+    self.allowsEdgeAntialiasing = NO;
+    self.masksToBounds = YES;
+    self._backdropLayer = _createBackdropLayer(???);
+    self._tintLayer = [CALayer new];
+    self._tintLayer.name = @"tint";
+    self._backdropLayer.edgeAntialiasingMask = NO;
+    self.sublayers = @[self._backdropLayer, self._tintLayer];
 }
 
-int __createBackdropLayer() {
-    var_30 = *___stack_chk_guard;
-    rbx = [rdi retain];
-    r15 = [CABackdropLayer new];
-    [r15 setGroupName:rbx];
-    [rbx release];
-    [r15 setIgnoresOffscreenGroups:0x1];
-    [r15 setWindowServerAware:0x1];
-    r14 = [[CAFilter filterWithName:*_kCAFilterGaussianBlur] retain];
-    rbx = [@(YES) retain];
-    [r14 setValue:rbx forKey:@"inputNormalizeEdges"];
-    [rbx release];
-    xmm0 = intrinsic_movsd(xmm0, *0xdd68);
-    rbx = [[NSNumber numberWithDouble:rbx] retain];
-    [r14 setValue:rbx forKey:@"inputRadius"];
-    [rbx release];
-    rdx = *_kCAFilterColorSaturate;
-    r12 = [[CAFilter filterWithName:rdx] retain];
-    xmm0 = intrinsic_movsd(xmm0, *0xdd70);
-    rbx = [[NSNumber numberWithDouble:rdx] retain];
-    [r12 setValue:rbx forKey:@"inputAmount"];
-    [rbx release];
-    rbx = [[NSArray arrayWithObjects:r14 count:0x2] retain];
-    [r15 setFilters:rbx];
-    rdi = rbx;
-    [rdi release];
-    [r15 setName:@"backdrop"];
-    intrinsic_movsd(xmm0, *0xdc28);
-    [r15 setScale:@"backdrop"];
-    [r12 release];
-    [r14 release];
-    if (*___stack_chk_guard == var_30) {
-            rdi = r15;
-            rax = [rdi autorelease];
-    }
-    else {
-            rax = __stack_chk_fail();
-    }
-    return rax;
-}
+CALayer *_createBackdropLayer(NSString *rbx) {
+    CABackdropLayer *r15 = [CABackdropLayer new];
+    r15.groupName = rbx;
+    r15.ignoresOffscreenGroups = YES;
+    r15.windowServerAware = YES;
 
+    CAFilter *r14 = [CAFilter filterWithName: kCAFilterGaussianBlur];
+    [r14 setValue:@(YES) forKey:@"inputNormalizeEdges"];
+    [r14 setValue:[NSNumber numberWithDouble: ???] forKey:@"inputRadius"];
+
+    CAFilter *r12 = [CAFilter filterWithName: kCAFilterColorSaturate];
+    [r12 setValue:[NSNumber numberWithDouble: ???] forKey:@"inputAmount"];
+
+    r15.filters = @[r14, r12];
+    r15.name = @"backdrop";
+    r15.scale = ???;
+    return r15;
+}
 
 void -[NCMaterialLayer setBlurRadius:](void * self, void * _cmd, float arg2) {
     r14 = self->_backdropLayer;
@@ -913,32 +677,6 @@ void -[NCMaterialLayer setReduceTransparency:](void * self, void * _cmd, bool ar
             rdx = rbx->_material;
             rbx->_material = (rdx == 0x0 ? 0x1 : 0x0) & 0xff;
             [rbx setMaterial:rdx];
-    }
-    return;
-}
-
-void -[NCMaterialLayer _buildLayerTree](void * self, void * _cmd) {
-    var_30 = *___stack_chk_guard;
-    [self setAllowsGroupBlending:0x0];
-    [self setAllowsEdgeAntialiasing:0x0];
-    [self setMasksToBounds:0x1];
-    rax = __createBackdropLayer();
-    rax = [rax retain];
-    rdi = self->_backdropLayer;
-    self->_backdropLayer = rax;
-    [rdi release];
-    rax = [CALayer new];
-    rdi = self->_tintLayer;
-    self->_tintLayer = rax;
-    [rdi release];
-    [self->_tintLayer setName:@"tint"];
-    [self->_backdropLayer setEdgeAntialiasingMask:0x0];
-    var_40 = self->_backdropLayer;
-    r14 = [[NSArray arrayWithObjects:var_40 count:0x2] retain];
-    [self setSublayers:r14];
-    [r14 release];
-    if (*___stack_chk_guard != var_30) {
-            __stack_chk_fail();
     }
     return;
 }
