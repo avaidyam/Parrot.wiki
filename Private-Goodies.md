@@ -641,44 +641,31 @@ CALayer *_createBackdropLayer(NSString *rbx) {
     return r15;
 }
 
-void -[NCMaterialLayer setBlurRadius:](void * self, void * _cmd, float arg2) {
-    r14 = self->_backdropLayer;
-    rbx = [[NSNumber numberWithFloat:rdx] retain];
-    [r14 setValue:rbx forKeyPath:@"filters.gaussianBlur.inputRadius"];
-    rdi = rbx;
-    [rdi release];
-    return;
+- (void)setBlurRadius:(float)arg2 {
+    [self._backdropLayer setValue:@(arg2) forKeyPath:@"filters.gaussianBlur.inputRadius"];
 }
 
-void -[NCMaterialLayer setReduceTransparency:](void * self, void * _cmd, bool arg2) {
-    rdx = arg2;
-    rbx = self;
-    rcx = rbx->_reduceTransparency & 0xff;
-    if (rcx != (rdx & 0xff)) {
-            rbx->_reduceTransparency = rdx;
-            if (rdx != 0x0) {
-                    [rbx setSublayers:0x0];
-                    [rbx setAllowsGroupBlending:0x1];
-                    [rbx setAllowsEdgeAntialiasing:0x1];
-                    [rbx setMasksToBounds:0x0];
-                    rdi = rbx->_backdropLayer;
-                    rbx->_backdropLayer = 0x0;
-                    [rdi release];
-                    rdi = rbx->_tintLayer;
-                    rbx->_tintLayer = 0x0;
-                    [rdi release];
+- (void)setReduceTransparency:(BOOL)arg2 {
+    if (self._reduceTransparency != arg2) {
+            self._reduceTransparency = arg2;
+
+            if (arg2) {
+                    self.sublayers = nil;
+                    self.allowsGroupBlending = YES;
+                    self.allowsEdgeAntialiasing = YES;
+                    self.masksToBounds = NO;
+                    self._backdropLayer = nil;
+                    self._tintLayer = nil;
+            } else {
+                    self.backgroundColor =  nil;
+                    [self _buildLayerTree];
+                    [var_30 bounds]; // ???
+                    [self setBounds:0x0, rcx]; // ???
             }
-            else {
-                    [rbx setBackgroundColor:0x0];
-                    [rbx _buildLayerTree];
-                    [var_30 bounds];
-                    [rbx setBounds:0x0, rcx];
-            }
-            rdx = rbx->_material;
-            rbx->_material = (rdx == 0x0 ? 0x1 : 0x0) & 0xff;
-            [rbx setMaterial:rdx];
+
+            self._material = (self._material == 0x0 ? 0x1 : 0x0) & 0xff;
+            self.material = rdx;
     }
-    return;
 }
 
 void -[NCMaterialLayer setMaterial:](void * self, void * _cmd, unsigned long long arg2) {
