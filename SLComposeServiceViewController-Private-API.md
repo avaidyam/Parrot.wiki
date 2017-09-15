@@ -1,9 +1,9 @@
 ```
-@interface SLComposeServiceViewController : NSViewController <NSTextViewDelegate>
+@interface SLComposeServiceViewController : NSViewController
 
 + (id)keyPathsForValuesAffectingImage;
 
-@property unsigned long long mainItemIndex;
+@property NSUInteger mainItemIndex;
 @property BOOL timedOutComputingThumbnail;
 @property(readonly, retain) id selectedAccount;
 @property(readonly) SLXShareLocationController *locationController;
@@ -15,53 +15,55 @@
 @property(copy) NSString *placeholder;
 @property BOOL showsCompletionPopUpInMessage;
 @property(retain) NSNumber *charactersRemaining;
-@property(readonly) struct CGRect imageContentFrame;
-@property(readonly) struct CGRect imageFrame;
+@property(readonly) CGRect imageContentFrame;
+@property(readonly) CGRect imageFrame;
 @property(readonly) NSImage *decoratedImage;
 @property(readonly) NSImage *image;
+@property(readonly) NSImageView *imageView;
 @property BOOL showsAudiencePopUp;
 @property BOOL showsAccountsPopUp;
 @property BOOL showsProgressIndicator;
 @property BOOL showsLocationPin;
 @property BOOL showsRemainingCharactersCounter;
 @property(retain) NSString *message;
-@property int textureStyle;
+@property NSInteger textureStyle;
 @property(readonly) NSString *contentText;
 @property(readonly) NSTextView *textView;
+@property(getter=isPreviewImageVisible) BOOL previewImageVisible;
+@property NSImage *previewImage;
+@property CALayer *previewImageLayer;
+@property NSString *placeholderText;
 
 - (id)displayNameForLocation:(id)arg1;
 - (id)locationController:(id)arg1 displayNameForLocation:(id)arg2;
 - (void)stopUpdatingLocation;
 - (void)startUpdatingLocation;
 - (BOOL)supportsLocation;
-- (id)textView:(id)arg1 willShowSharingServicePicker:(id)arg2 forItems:(id)arg3;
-- (void)textViewDidChangeSelection:(id)arg1;
+
 - (void)contentDidChange;
 - (void)didSelectPost;
 - (void)_send:(id)arg1;
 - (void)didSelectCancel;
 - (void)cancel;
 - (void)_cancel:(id)arg1;
-- (id)previewImageLayer;
-- (BOOL)isPreviewImageVisible;
-- (void)setPreviewImageVisible:(BOOL)arg1;
-- (struct CGRect)imageContentFrameForItemProvider:(id)arg1;
-- (struct CGRect)imageFrameForItemProvider:(id)arg1;
+
+- (CGRect)imageContentFrameForItemProvider:(id)arg1;
+- (CGRect)imageFrameForItemProvider:(id)arg1;
 - (id)imageForItemProvider:(id)arg1;
+
 - (id)mainItem;
-- (id)imageView;
 - (BOOL)wantsPaperclip;
-- (id)previewImage;
-- (void)setPreviewImage:(id)arg1;
+
+- (void)audiencePopUpChanged:(id)arg1;
+- (void)accountsPopUpChanged:(id)arg1;
 - (void)adjustAudiencePopUpFrame;
 - (void)adjustAccountsPopUpFrame;
 - (void)adjustTextFrame;
-- (struct CGRect)_imageFrame;
 - (void)_updateSpaceBetweenImageAndPopUp;
-- (void)displayErrorString:(id)arg1;
-- (void)_makeUIBusy:(BOOL)arg1 showsProgressIndicator:(BOOL)arg2;
-- (void)audiencePopUpChanged:(id)arg1;
-- (void)accountsPopUpChanged:(id)arg1;
+
+- (void)displayErrorString:(NSString *)errorString;
+- (void)_makeUIBusy:(BOOL)busy showsProgressIndicator:(BOOL)showIndicator;
+
 - (void)_validateUI;
 - (void)_updateCharactersCountField;
 - (unsigned long long)_alertCharacterThreshold;
@@ -70,11 +72,10 @@
 - (void)_setupUIWithInputItems;
 - (void)_messageTextViewDidScroll:(id)arg1;
 - (void)activateFirstResponder;
+
 - (void)validateContent;
 - (BOOL)_areAttachmentsReady;
 - (BOOL)isContentValid;
-- (id)placeholderText;
-- (void)setPlaceholderText:(id)arg1;
 - (void)presentationAnimationDidFinish;
 
 @end
@@ -88,10 +89,10 @@
 
 @property(retain) id <SLXShareLocationControllerDelegate> delegate;
 @property(copy) CDUnknownBlockType updateLocationsBlock;
-@property long long currentLocationIndex;
+@property NSInteger currentLocationIndex;
 @property(readonly) id currentLocation;
 @property(copy) NSArray *locations;
-@property long long status;
+@property NSInteger status;
 @property BOOL enabled;
 
 - (void)locationPopupChanged:(id)arg1;
