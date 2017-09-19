@@ -1,5 +1,23 @@
 ```
-@interface SLComposeServiceViewController : NSViewController
+@interface SLComposeServiceViewController : NSViewController <NSTextViewDelegate>
+
+@property (readonly) NSTextView *textView;
+@property (readonly, NS_NONATOMIC_IOSONLY) NSString *contentText;
+@property (copy, NS_NONATOMIC_IOSONLY) NSString *placeholder;
+@property (strong, NS_NONATOMIC_IOSONLY) NSNumber *charactersRemaining;
+
+- (void)presentationAnimationDidFinish;
+
+- (void)didSelectPost;
+- (void)didSelectCancel;
+- (void)cancel;
+
+- (BOOL)isContentValid;
+- (void)validateContent;
+
+@end
+
+@interface SLComposeServiceViewController (Private)
 
 + (id)keyPathsForValuesAffectingImage;
 
@@ -12,9 +30,7 @@
 @property(readonly) NSTextView *messageTextView;
 @property(readonly) NSButton *sendButton;
 @property(readonly) NSButton *cancelButton;
-@property(copy) NSString *placeholder;
 @property BOOL showsCompletionPopUpInMessage;
-@property(retain) NSNumber *charactersRemaining;
 @property(readonly) CGRect imageContentFrame;
 @property(readonly) CGRect imageFrame;
 @property(readonly) NSImage *decoratedImage;
@@ -28,7 +44,6 @@
 @property(retain) NSString *message;
 @property NSInteger textureStyle;
 @property(readonly) NSString *contentText;
-@property(readonly) NSTextView *textView;
 @property(getter=isPreviewImageVisible) BOOL previewImageVisible;
 @property NSImage *previewImage;
 @property CALayer *previewImageLayer;
@@ -41,18 +56,12 @@
 - (BOOL)supportsLocation;
 
 - (void)contentDidChange;
-- (void)didSelectPost;
 - (void)_send:(id)arg1;
-- (void)didSelectCancel;
-- (void)cancel;
 - (void)_cancel:(id)arg1;
 
 - (CGRect)imageContentFrameForItemProvider:(id)arg1;
 - (CGRect)imageFrameForItemProvider:(id)arg1;
 - (id)imageForItemProvider:(id)arg1;
-
-- (id)mainItem;
-- (BOOL)wantsPaperclip;
 
 - (void)audiencePopUpChanged:(id)arg1;
 - (void)accountsPopUpChanged:(id)arg1;
@@ -60,10 +69,11 @@
 - (void)adjustAccountsPopUpFrame;
 - (void)adjustTextFrame;
 - (void)_updateSpaceBetweenImageAndPopUp;
-
 - (void)displayErrorString:(NSString *)errorString;
 - (void)_makeUIBusy:(BOOL)busy showsProgressIndicator:(BOOL)showIndicator;
 
+- (id)mainItem;
+- (BOOL)wantsPaperclip;
 - (void)_validateUI;
 - (void)_updateCharactersCountField;
 - (unsigned long long)_alertCharacterThreshold;
@@ -72,11 +82,7 @@
 - (void)_setupUIWithInputItems;
 - (void)_messageTextViewDidScroll:(id)arg1;
 - (void)activateFirstResponder;
-
-- (void)validateContent;
 - (BOOL)_areAttachmentsReady;
-- (BOOL)isContentValid;
-- (void)presentationAnimationDidFinish;
 
 @end
 
