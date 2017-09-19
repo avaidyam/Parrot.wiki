@@ -1,4 +1,8 @@
+While `Social.framework` can be used to post to different social media, it can also be used to quickly create share extensions using `SLComposeServiceViewController` without needing to actually be social media related. Using the private API allows flexibility to do what you want with a pretty standard but well built UI. 
+
 ```
+// @import Social
+/*
 @interface SLComposeServiceViewController : NSViewController <NSTextViewDelegate>
 
 @property (readonly) NSTextView *textView;
@@ -16,6 +20,7 @@
 - (void)validateContent;
 
 @end
+*/
 
 @interface SLComposeServiceViewController (Private)
 
@@ -76,7 +81,7 @@
 - (BOOL)wantsPaperclip;
 - (void)_validateUI;
 - (void)_updateCharactersCountField;
-- (unsigned long long)_alertCharacterThreshold;
+- (NSUInteger)_alertCharacterThreshold;
 - (BOOL)_canSendMediaWithNoText;
 - (void)_validateSendButton;
 - (void)_setupUIWithInputItems;
