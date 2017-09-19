@@ -123,3 +123,38 @@ While `Social.framework` can be used to post to different social media, it can a
 
 @end
 ```
+
+In addition, an observation about `Messages.app`'s share extensions: there are two, the Reply and the Share extension, with very similar binaries but different `Info.plist` extension settings. They use the `NSExtensionPrincipalClass` of `NSSharingContainerViewController` internally but also have the following properties too:
+
+```
+		<key>NSSharingAccountConfigurationViewControllerClass</key>
+		<string>MessagesAccountConfigurationController</string>
+		<key>NSSharingRecentIconFile</key>
+		<string>RecentIcon</string>
+		<key>NSSharingTitle</key>
+		<string>Message &lt;SenderName&gt;</string>
+		<key>NSSharingViewControllerClass</key>
+		<string>MessagesViewController</string>
+		<key>com.apple.showsInExtensionsManager</key>
+		<false/>
+
+		<key>NSExtensionContextClass</key>
+		<string>MessagesPlugInComposeService</string>
+		<key>NSExtensionPointIdentifier</key>
+		<string>com.apple.share-services</string>
+		<key>NSSharingAccountConfigurationViewControllerClass</key>
+		<string>MessagesAccountConfigurationController</string>
+		<key>NSSharingNotificationCenterIconFile</key>
+		<string>NC-icon</string>
+		<key>NSSharingRecentIconFile</key>
+		<string>RecentIcon</string>
+		<key>NSSharingViewControllerClass</key>
+		<string>MessagesViewController</string>
+```
+
+```
+NSExtensionAttributes: 
+			<key>NSSharingShowsInNotificationCenter</key>
+			<true/>
+
+```
