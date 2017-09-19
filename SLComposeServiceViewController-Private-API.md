@@ -2,9 +2,9 @@
 @interface SLComposeServiceViewController : NSViewController <NSTextViewDelegate>
 
 @property (readonly) NSTextView *textView;
-@property (readonly, NS_NONATOMIC_IOSONLY) NSString *contentText;
-@property (copy, NS_NONATOMIC_IOSONLY) NSString *placeholder;
-@property (strong, NS_NONATOMIC_IOSONLY) NSNumber *charactersRemaining;
+@property (readonly) NSString *contentText;
+@property (copy) NSString *placeholder;
+@property (strong) NSNumber *charactersRemaining;
 
 - (void)presentationAnimationDidFinish;
 
@@ -23,28 +23,28 @@
 
 @property NSUInteger mainItemIndex;
 @property BOOL timedOutComputingThumbnail;
-@property(readonly, retain) id selectedAccount;
-@property(readonly) SLXShareLocationController *locationController;
-@property(readonly) NSPopUpButton *audiencePopUpButton;
-@property(readonly) NSPopUpButton *accountsPopUpButton;
-@property(readonly) NSTextView *messageTextView;
-@property(readonly) NSButton *sendButton;
-@property(readonly) NSButton *cancelButton;
+@property (readonly, retain) id selectedAccount;
+@property (readonly) SLXShareLocationController *locationController;
+@property (readonly) NSPopUpButton *audiencePopUpButton;
+@property (readonly) NSPopUpButton *accountsPopUpButton;
+@property (readonly) NSTextView *messageTextView;
+@property (readonly) NSButton *sendButton;
+@property (readonly) NSButton *cancelButton;
 @property BOOL showsCompletionPopUpInMessage;
-@property(readonly) CGRect imageContentFrame;
-@property(readonly) CGRect imageFrame;
-@property(readonly) NSImage *decoratedImage;
-@property(readonly) NSImage *image;
-@property(readonly) NSImageView *imageView;
+@property (readonly) CGRect imageContentFrame;
+@property (readonly) CGRect imageFrame;
+@property (readonly) NSImage *decoratedImage;
+@property (readonly) NSImage *image;
+@property (readonly) NSImageView *imageView;
 @property BOOL showsAudiencePopUp;
 @property BOOL showsAccountsPopUp;
 @property BOOL showsProgressIndicator;
 @property BOOL showsLocationPin;
 @property BOOL showsRemainingCharactersCounter;
-@property(retain) NSString *message;
+@property (retain) NSString *message;
 @property NSInteger textureStyle;
-@property(readonly) NSString *contentText;
-@property(getter=isPreviewImageVisible) BOOL previewImageVisible;
+@property (readonly) NSString *contentText;
+@property (getter=isPreviewImageVisible) BOOL previewImageVisible;
 @property NSImage *previewImage;
 @property CALayer *previewImageLayer;
 @property NSString *placeholderText;
@@ -93,11 +93,11 @@
 + (id)keyPathsForValuesAffectingCurrentLocationDisplayName;
 + (id)keyPathsForValuesAffectingCurrentLocation;
 
-@property(retain) id <SLXShareLocationControllerDelegate> delegate;
-@property(copy) CDUnknownBlockType updateLocationsBlock;
+@property (retain) id <SLXShareLocationControllerDelegate> delegate;
+@property (copy) id /*block*/ updateLocationsBlock;
 @property NSInteger currentLocationIndex;
-@property(readonly) id currentLocation;
-@property(copy) NSArray *locations;
+@property (readonly) id currentLocation;
+@property (copy) NSArray *locations;
 @property NSInteger status;
 @property BOOL enabled;
 
