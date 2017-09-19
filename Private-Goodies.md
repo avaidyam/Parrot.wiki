@@ -778,3 +778,185 @@ loc_bde1:
     goto loc_be01;
 }
 ```
+
+# Unmanaged Spaces
+Using the CGS or SLS private headers, you can create an unmanaged lockscreen-and-above space like NotificationCenter does.
+
+```
+
+#include <Carbon/Carbon.h>
+
+typedef void *CGSConnectionID;
+extern CGSConnectionID _CGSDefaultConnection(void);
+#define CGSDefaultConnection _CGSDefaultConnection()
+
+typedef uint64_t CGSSpace;
+typedef enum _CGSSpaceType {
+    kCGSSpaceUser,
+    kCGSSpaceFullscreen,
+    kCGSSpaceSystem,
+    kCGSSpaceUnknown
+} CGSSpaceType;
+typedef enum _CGSSpaceSelector {
+    kCGSSpaceCurrent = 5,
+    kCGSSpaceOther,
+    kCGSSpaceAll
+} CGSSpaceSelector;
+
+extern CFArrayRef CGSCopySpaces(const CGSConnectionID cid, CGSSpaceSelector type);
+extern CFArrayRef CGSCopySpacesForWindows(const CGSConnectionID cid, CGSSpaceSelector type, CFArrayRef windows);
+
+extern NSNumber * CGSWillSwitchSpaces(const CGSConnectionID cid, CFArrayRef a);
+
+extern CFArrayRef CGSSpaceCopyOwners(const CGSConnectionID cid, CGSSpace space);
+
+extern int CGSSpaceGetAbsoluteLevel(const CGSConnectionID cid, CGSSpace space);
+extern void CGSSpaceSetAbsoluteLevel(const CGSConnectionID cid, CGSSpace space, int level);
+
+extern int CGSSpaceGetCompatID(const CGSConnectionID cid, CGSSpace space);
+extern void CGSSpaceSetCompatID(const CGSConnectionID cid, CGSSpace space, int compatID);
+
+extern CGSSpaceType CGSSpaceGetType(const CGSConnectionID cid, CGSSpace space);
+extern void CGSSpaceSetType(const CGSConnectionID cid, CGSSpace space, CGSSpaceType type);
+
+extern CFStringRef CGSSpaceCopyName(const CGSConnectionID cid, CGSSpace space);
+extern void CGSSpaceSetName(const CGSConnectionID cid, CGSSpace space, CFStringRef name);
+
+extern CFArrayRef CGSSpaceCopyValues(const CGSConnectionID cid, CGSSpace space);
+extern void CGSSpaceSetValues(const CGSConnectionID cid, CGSSpace space, CFArrayRef values);
+
+typedef CFStringRef CGSManagedDisplay;
+extern CGSManagedDisplay kCGSPackagesMainDisplayIdentifier;
+
+extern CGSManagedDisplay CGSCopyBestManagedDisplayForRect(const CGSConnectionID cid, CGRect rect);
+extern CGSManagedDisplay CGSCopyManagedDisplayForSpace(const CGSConnectionID cid, CGSSpace space);
+extern CFArrayRef CGSCopyManagedDisplaySpaces(const CGSConnectionID cid);
+
+extern bool CGSManagedDisplayIsAnimating(const CGSConnectionID cid, CGSManagedDisplay display);
+extern void CGSManagedDisplaySetIsAnimating(const CGSConnectionID cid, CGSManagedDisplay display, bool isAnimating);
+extern void CGSManagedDisplaySetCurrentSpace(const CGSConnectionID cid, CGSManagedDisplay display, CGSSpace space);
+
+extern void CGSSpaceSetTransform(const CGSConnectionID cid, CGSSpace space, CGAffineTransform transform);
+
+extern void CGSHideSpaces(const CGSConnectionID cid, NSArray *spaces);
+extern void CGSShowSpaces(const CGSConnectionID cid, NSArray *spaces);
+
+extern AXError _AXUIElementGetWindow(AXUIElementRef element, CGWindowID *idOut);
+
+
+//
+//
+//
+
+
+void -[FaceTime addWindowToUnmanagedSpace:](void * self, void * _cmd, void * arg2) {
+    r12 = self;
+    var_-48 = *___stack_chk_guard;
+    r13 = [arg2 retain];
+    r15 = CGSMainConnectionID();
+    rbx = @selector(lockScreenSpaceID);
+    if (_objc_msgSend(r12, rbx) == 0x0) {
+            rax = CGSSpaceCreate(r15, 0x1, 0x0);
+            [r12 setLockScreenSpaceID:rax];
+            var_-72 = r12;
+            rax = _objc_msgSend(r12, rbx);
+            CGSSpaceSetAbsoluteLevel(r15, rax, *(int32_t *)_kSLSSpaceAbsoluteLevelNotificationCenterAtScreenLock, _kSLSSpaceAbsoluteLevelNotificationCenterAtScreenLock);
+            r12 = [sub_100041e86() retain];
+            if (os_log_type_enabled(r12, 0x0) != 0x0) {
+                    var_-88 = rsp;
+                    r14 = rsp;
+                    *(int32_t *)(r14 + 0xfffffffffffffff0) = 0x8000100;
+                    *(r14 + 0xfffffffffffffff4) = [var_-72 lockScreenSpaceID];
+                    r8 = r14 + 0xfffffffffffffff0;
+                    r13 = r13;
+                    _os_log_impl(__mh_execute_header, r12, 0x0, "Created unmanaged screen space with ID: %llu", r8, 0xc);
+                    rsp = var_-88;
+            }
+            [r12 release];
+            rbx = @selector(lockScreenSpaceID);
+            r12 = var_-72;
+    }
+    if (_objc_msgSend(r12, rbx) != 0x0) {
+            var_-88 = r15;
+            rbx = [[r12 lockScreenWindows] retain];
+            r15 = r12;
+            r12 = r13;
+            rdx = r13;
+            r14 = [rbx containsObject:rdx];
+            [rbx release];
+            r13 = [sub_100041e86() retain];
+            rax = os_log_type_enabled(r13, 0x0);
+            if (r14 != 0x0) {
+                    if (rax != 0x0) {
+                            r14 = rsp;
+                            rbx = rsp;
+                            *(int32_t *)(rbx + 0xfffffffffffffff0) = 0x8000100;
+                            *(rbx + 0xfffffffffffffff4) = [r12 windowNumber];
+                            _os_log_impl(__mh_execute_header, r13, 0x0, "This window (%ld) has already been added to the unmanaged screen space. Ignoring.", rbx + 0xfffffffffffffff0, 0xc);
+                    }
+                    [r13 release];
+                    r13 = r12;
+            }
+            else {
+                    rcx = _objc_msgSend;
+                    rbx = r15;
+                    var_-80 = r12;
+                    var_-72 = rbx;
+                    if (rax != 0x0) {
+                            var_-112 = rsp;
+                            r14 = rsp;
+                            *(int32_t *)(r14 + 0xffffffffffffffe0) = 0x8000200;
+                            var_-96 = @selector(windowNumber);
+                            rdi = r12;
+                            r12 = rcx;
+                            *(r14 + 0xffffffffffffffe4) = (r12)(rdi, @selector(windowNumber));
+                            *(int16_t *)(r14 + 0xffffffffffffffec) = 0x800;
+                            r15 = @selector(lockScreenSpaceID);
+                            *(r14 + 0xffffffffffffffee) = (r12)(rbx, r15);
+                            rcx = "Adding window: %ld to unmanaged space: %llu";
+                            rdx = 0x0;
+                            r8 = r14 + 0xffffffffffffffe0;
+                            _os_log_impl(__mh_execute_header, r13, rdx, rcx, r8, 0x16);
+                    }
+                    else {
+                            rcx = _objc_msgSend;
+                            var_-96 = @selector(windowNumber);
+                            r15 = @selector(lockScreenSpaceID);
+                            r12 = rcx;
+                    }
+                    [r13 release];
+                    rbx = [(r12)(@class(NSNumber), @selector(numberWithUnsignedLongLong:), (r12)(var_-72, r15, rdx, rcx, r8), rcx, r8) retain];
+                    *var_-56 = rbx;
+                    r13 = (r12)(@class(NSArray), @selector(arrayWithObjects:count:), var_-56, 0x1, r8);
+                    [rbx release];
+                    r14 = [(r12)(@class(NSNumber), @selector(numberWithInteger:), (r12)(var_-80, var_-96, var_-56, 0x1, r8), 0x1, r8) retain];
+                    *var_-64 = r14;
+                    rax = (r12)(@class(NSArray), @selector(arrayWithObjects:count:), var_-64, 0x1, r8);
+                    CGSAddWindowsToSpaces(var_-88, rax, r13);
+                    rdi = r14;
+                    [rdi release];
+                    CGSShowSpaces(var_-88, r13);
+                    rbx = [(r12)(var_-72, @selector(lockScreenWindows), r13, 0x1, r8) retain];
+                    (r12)(rbx, @selector(addObject:), var_-80, 0x1, r8);
+                    [rbx release];
+                    r13 = var_-80;
+            }
+    }
+    else {
+            r12 = [sub_100041e86() retain];
+            if (os_log_type_enabled(r12, 0x0) != 0x0) {
+                    r15 = rsp;
+                    rbx = rsp;
+                    *(int32_t *)(rbx + 0xfffffffffffffff0) = 0x8000100;
+                    *(rbx + 0xfffffffffffffff4) = [r13 windowNumber];
+                    _os_log_impl(__mh_execute_header, r12, 0x0, "No unmanaged screen space to add window to: %ld", rbx + 0xfffffffffffffff0, 0xc);
+            }
+            [r12 release];
+    }
+    [r13 release];
+    if (*___stack_chk_guard != var_-48) {
+            __stack_chk_fail();
+    }
+    return;
+}
+```
