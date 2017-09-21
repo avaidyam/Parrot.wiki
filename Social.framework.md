@@ -1,5 +1,8 @@
 While `Social.framework` can be used to post to different social media, it can also be used to quickly create share extensions using `SLComposeServiceViewController` without needing to actually be social media related. Using the private API allows flexibility to do what you want with a pretty standard but well built UI. 
 
+Note: `NSSharingComposeViewController` is an identical twin of `SLComposeServiceViewController` found in `PrivateFrameworks/ShareKit.framework`.
+
+
 ```
 // @import Social
 /*
