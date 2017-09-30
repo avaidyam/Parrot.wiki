@@ -1,0 +1,1 @@
+`TCC` seems to be responsible for all the social/weather/location/etc. access requests. It's located in `PrivateFrameworks/TCC.framework` and comes with the `tccd` daemon (configured by `LaunchAgents/com.apple.tccd.plist`) that presents alerts to the user and relays the access grants to the apps requesting it. There's nothing too interesting here.
