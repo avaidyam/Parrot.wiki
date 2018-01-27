@@ -438,3 +438,34 @@ void -[ABPersonViewService contactCardViewControllerDesiredHeightDidChange:](voi
     return;
 }
 ```
+
+* How AppKit creates a remote `CAContext`:
+```
+int _CreateCAContextForRemoteHosting() {
+    [CATransaction begin];
+    [CATransaction setDisableActions:0x1];
+    NSDictionary *opts = [NSDictionary dictionary];
+    CAContext *ctx = [CAContext remoteContextWithOptions: opts];
+    CALayer *layer = [CALayer layer];
+    [layer setGeometryFlipped:YES];
+    [ctx setLayer: layer];
+    [CATransaction commit];
+    return ctx;
+}
+
+int _CreateCALayerForRemoteDrawing(int arg0, int arg1) {
+    [CATransaction begin];
+    [CATransaction setDisableActions: YES];
+    layer = [[CALayerHost alloc] init];
+    [layer setContextId: arg0];
+    if (arg1 != 0x0) {
+            fr = [var_50 frame];
+    } else {
+            fr = 0x0;
+    }
+    [layer setFrame: fr];
+    [arg1 addSublayer: layer];
+    [CATransaction commit];
+    return layer;
+}
+```
