@@ -216,3 +216,21 @@ loc_829011:
     goto loc_829013;
 }
 ```
+
+* `NSSpringAnimation` (which wraps `CASpringAnimation`)
+```
+@interface NSSpringAnimation: NSAnimation
+
+@property(retain) CAMediaTimingFunction *timingFunction;
+@property double velocity;
+@property double damping;
+@property double stiffness;
+@property double mass;
+
+- (instancetype)initWithDuration:(NSTimeInterval)duration;
+- (instancetype)initWithDuration:(NSTimeInterval)duration animationCurve:(NSUInteger)animationCurve;
+
+- (NSTimeInterval)durationForEpsilon:(NSTimeInterval)epsilon;
+
+@end
+```
