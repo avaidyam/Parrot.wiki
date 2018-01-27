@@ -312,3 +312,129 @@ var_148 = rbx;
             [var_110 release];
             [var_118 release];
 ```
+
+* How `AddressBook` presents a remote view in your app:
+```
+char -[ABRemotePersonView view:shouldResize:](void * self, void * _cmd, void * arg2, struct CGSize arg3) {
+    return 0x1;
+}
+
+void * -[ABRemotePersonView serviceSubclassName](void * self, void * _cmd) {
+    rax = @"ABPersonViewService";
+    return rax;
+}
+
+void * -[ABRemotePersonView serviceName](void * self, void * _cmd) {
+    rax = @"com.apple.AddressBook.ABPersonViewService";
+    return rax;
+}
+
+void * -[ABRemotePersonView serviceViewControllerInterface](void * self, void * _cmd) {
+    rax = [NSXPCInterface interfaceWithProtocol:__objc_proto_AsyncABPersonViewProtocol_protocol];
+    return rax;
+}
+
+void * -[ABRemotePersonView exportedObject](void * self, void * _cmd) {
+    rax = [self objectToExport];
+    return rax;
+}
+
+void * -[ABRemotePersonView exportedInterface](void * self, void * _cmd) {
+    rax = [NSXPCInterface interfaceWithProtocol:__objc_proto_ABPersonViewClientProtocol_protocol];
+    return rax;
+}
+
+void * -[ABPersonViewService exportedInterface](void * self, void * _cmd) {
+    rax = [NSXPCInterface interfaceWithProtocol:__objc_proto_AsyncABPersonViewProtocol_protocol];
+    return rax;
+}
+
+void -[ABPersonViewService loadView](void * self, void * _cmd) {
+    var_30 = *___stack_chk_guard;
+    [self _setupWindow];
+    r13 = [[[_ABPersonView alloc] init] autorelease];
+    var_58 = r13;
+    rax = [r13 contactCardViewController];
+    [rax setContactCardControllerDelegate:self];
+    rbx = [[[NSView alloc] init] autorelease];
+    [rbx addSubview:r13];
+    [rbx setWantsLayer:0x1];
+    rax = [self _window];
+    [rax setContentView:rbx];
+    [self setView:rbx];
+    rax = [ABAddressBook addressBook];
+    [self setAddressBook:rax];
+    r13 = [ABPersonViewServiceAPIAdapter alloc];
+    rax = [self addressBook];
+    rax = [r13 initWithAdaptedObject:var_58 protocol:__objc_proto_AsyncABPersonViewProtocol_protocol protocolIsAsync:0x1 addressBook:rax viewService:self];
+    rax = [rax autorelease];
+    [self set_APIAdapter:rax];
+    [var_58 setTranslatesAutoresizingMaskIntoConstraints:0x0];
+    *var_40 = @"personView";
+    *var_38 = var_58;
+    rdx = [NSLayoutConstraint constraintsWithVisualFormat:@"H:|[personView]|" options:0x0 metrics:0x0 views:[NSDictionary dictionaryWithObjects:0x0 forKeys:__objc_proto_AsyncABPersonViewProtocol_protocol count:0x1]];
+    [rbx addConstraints:rdx];
+    *var_50 = @"personView";
+    *var_48 = var_58;
+    rax = [NSDictionary dictionaryWithObjects:rdx forKeys:0x0 count:0x1];
+    rax = [NSLayoutConstraint constraintsWithVisualFormat:@"V:|[personView]|" options:0x0 metrics:0x0 views:rax];
+    [rbx addConstraints:rax];
+    if (*___stack_chk_guard != var_30) {
+            __stack_chk_fail();
+    }
+    return;
+}
+
+void -[ABPersonViewService _setupWindow](void * self, void * _cmd) {
+    rax = [NSWindow alloc];
+    var_30 = intrinsic_movaps(var_30, 0x0);
+    intrinsic_movaps(var_20, intrinsic_movaps(0x0, *(int128_t *)0x100003f30));
+    rax = [rax initWithContentRect:0x0 styleMask:0x2 backing:0x1 defer:0x0 screen:var_30];
+    rax = [rax autorelease];
+    [self set_window:rax];
+    rax = [self _window];
+    [rax setAutorecalculatesKeyViewLoop:0x1];
+    return;
+}
+
+void * -[ABPersonViewService exportedObject](void * self, void * _cmd) {
+    rax = [self _APIAdapter];
+    return rax;
+}
+
+void * -[ABPersonViewService remoteViewControllerInterface](void * self, void * _cmd) {
+    rax = [NSXPCInterface interfaceWithProtocol:__objc_proto_ABPersonViewClientProtocol_protocol];
+    return rax;
+}
+
+void -[ABPersonViewService startSharingSessionForServiceNamed:parameters:](void * self, void * _cmd, void * arg2, void * arg3) {
+    r15 = arg3;
+    r14 = arg2;
+    rbx = self;
+    r12 = rbx + *objc_ivar_offset_ABPersonViewService__listenerHelper;
+    rdi = rbx->_listenerHelper;
+    if (rdi == 0x0) {
+            rdi = [[ABSharingItemsXPCListenerHelper alloc] init];
+            *r12 = rdi;
+    }
+    [rdi setParameters:r15];
+    rdi = [rbx remoteViewControllerProxy];
+    rdx = r14;
+    rcx = [*r12 endpoint];
+    [rdi startSharingSessionForServiceNamed:rdx listenerEndpoint:rcx];
+    return;
+}
+
+void -[ABPersonViewService contactCardViewControllerHeaderWasClicked:](void * self, void * _cmd, void * arg2) {
+    [[self remoteViewControllerProxy] headerWasClicked];
+    return;
+}
+
+void -[ABPersonViewService contactCardViewControllerDesiredHeightDidChange:](void * self, void * _cmd, void * arg2) {
+    rbx = [self remoteViewControllerProxy];
+    [arg2 desiredHeight];
+    rdi = rbx;
+    [rdi desiredHeightChangedTo:rdx];
+    return;
+}
+```
