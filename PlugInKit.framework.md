@@ -2,7 +2,6 @@
 ```
 +    com.apple.Notes.SharingExtension(1.5)	728BAFAA-C501-4C7E-A90A-627E3E5D018E	2017-09-16 00:26:05 +0000	/Applications/Notes.app/Contents/PlugIns/com.apple.Notes.SharingExtension.appex
 +    com.apple.MarkupUI.Markup(1.0)	D3214E5C-A570-45F9-8D4F-FCB10532CD7A	2017-09-16 00:26:04 +0000	/System/Library/PrivateFrameworks/MarkupUI.framework/PlugIns/Markup.appex
-!    com.avaidyam.Parrot.ParrotShare(1.0)	7D6F0ACB-3361-4C4C-972C-DDBC80D473D4	2017-09-16 03:35:06 +0000	/Applications/Parrot.app/Contents/PlugIns/ParrotShare.appex
      com.apple.Notes.SpotlightIndexExtension(1.5)	F6A6927E-D21C-4A05-A173-9981E1D32D02	2017-09-16 00:26:05 +0000	/Applications/Notes.app/Contents/PlugIns/com.apple.Notes.SpotlightIndexExtension.appex
 +    com.apple.share.System.add-to-safari-reading-list(1.0)	620B9B6A-83E3-4774-9FB8-D76F0FBE1721	2017-09-16 00:26:04 +0000	/System/Library/PrivateFrameworks/ShareKit.framework/Versions/A/PlugIns/SystemAddToReadingList.appex
      com.apple.diagnosticextensions.osx.timemachine(1.0)	C58AA060-2496-413B-BA01-35774B202342	2017-09-16 00:26:04 +0000	/System/Library/PrivateFrameworks/DiagnosticExtensions.framework/PlugIns/osx-timemachine.appex
@@ -28,7 +27,6 @@
 +    com.apple.share.CloudSharing.invite(1.0)	FBB26FE9-CCD5-419A-A95D-7AC0BCBFA57F	2017-09-16 00:26:04 +0000	/System/Library/PrivateFrameworks/FinderKit.framework/Versions/A/PlugIns/iCloud Sharing.appex
      com.apple.CloudDocs.MobileDocumentsFileProvider(1.0)	7C79DCD8-5828-4B74-90EF-854E1D54E212	2017-09-16 00:26:04 +0000	/System/Library/PrivateFrameworks/CloudDocs.framework/PlugIns/com.apple.CloudDocs.MobileDocumentsFileProvider.appex
      com.apple.inputmethod.EmojiFunctionRowItem(1.0)	2A8B322E-875F-4F2C-889F-339AE7D479AB	2017-09-16 00:26:06 +0000	/System/Library/Input Methods/EmojiFunctionRowIM.app/Contents/PlugIns/EmojiFunctionRowIM_Extension.appex
-+    com.avaidyam.Clock.Time(1.0)	F3423E5E-0242-4559-89AD-D82149976EDB	2017-09-16 00:26:18 +0000	/Applications/Clock.app/Contents/PlugIns/Time.appex
 +    com.apple.share.System.add-to-iphoto(1.1)	79811CF0-AB71-498D-A649-70387B8ED4CB	2017-09-16 00:26:04 +0000	/System/Library/PrivateFrameworks/PhotoLibraryPrivate.framework/Versions/A/Frameworks/ShareServicesCore.framework/Versions/A/PlugIns/PhotosPluginAddToPhotos.appex
      com.apple.inputmethod.VietnameseIM(1.4)	8B369473-A776-4C41-98B4-056A93DA1EC0	2017-09-16 00:26:06 +0000	/System/Library/Input Methods/VietnameseIM.app/Contents/PlugIns/VIM_Extension.appex
 +    com.apple.messages.ShareExtension(1.0)	8A78BAAA-B837-4864-893E-F4310ACF1ED5	2017-09-16 00:26:06 +0000	/Applications/Messages.app/Contents/PlugIns/Messages Share Extension.appex
@@ -40,7 +38,6 @@
      com.apple.iTunesCacheExtension(12.7)	34C08696-0084-41A8-AE56-308E4AD450B8	2017-09-16 00:26:13 +0000	/Applications/iTunes.app/Contents/PlugIns/iTunesCacheExtension.appex
      com.apple.Safari.CacheDeleteExtension(13604)	DC35CF00-D0C7-4053-BFB7-528FD2811865	2017-09-16 00:26:06 +0000	/Applications/Safari.app/Contents/PlugIns/CacheDeleteExtension.appex
      com.apple.osx-tailspin(1.0)	1B2FA073-29D4-4B50-B78D-959C9FE73351	2017-09-16 00:26:04 +0000	/System/Library/PrivateFrameworks/DiagnosticExtensions.framework/PlugIns/osx-tailspin.appex
-+    com.avaidyam.Parrot.ParrotToday(1.0)	81540F2C-A6F4-4ED3-A2CF-B38B6B1B3689	2017-09-16 03:35:06 +0000	/Applications/Parrot.app/Contents/PlugIns/ParrotToday.appex
      com.apple.STMExtension.GarageBand(1.1)	9C2A34A2-FCC8-4A9C-B8C2-886D890BF38E	2017-09-16 00:26:16 +0000	/Applications/GarageBand.app/Contents/PlugIns/MacOS_STM_Extension.appex
      com.apple.inputmethod.SCIM(102)	424CA001-B3C5-4427-BF12-8EE3C2E67F7C	2017-09-16 00:26:06 +0000	/System/Library/Input Methods/SCIM.app/Contents/PlugIns/SCIM_Extension.appex
      com.apple.siriplugin.FileSearch(1.0)	27AC95C9-C7F3-4122-B949-CE3E0B93D06D	2017-09-16 00:26:05 +0000	/System/Library/CoreServices/Finder.app/Contents/PlugIns/FileSearch.appex
@@ -97,7 +94,6 @@
      com.apple.STMExtension.iOSFiles(1.0)	AB846F4B-DDA0-47A2-91AE-F17470C25840	2017-09-16 00:26:04 +0000	/System/Library/PrivateFrameworks/StorageManagement.framework/PlugIns/iOSFilesExtension.appex
      com.apple.iBooksX.DiskSpaceEfficiency(1.0)	CE048E05-CF9B-42DE-A82B-3BFE77F0B850	2017-09-16 00:26:05 +0000	/Applications/iBooks.app/Contents/PlugIns/DiskSpaceEfficiency.appex
 +    com.apple.share.System.set-buddy-picture(1.0)	416A7F7C-358E-4D5A-BC0B-B94286219CB2	2017-09-16 00:26:04 +0000	/System/Library/PrivateFrameworks/ShareKit.framework/Versions/A/PlugIns/SystemSetBuddyPicture.appex
--    Monit.Today(1.2.1)	3DDEBE95-7516-4501-9D9C-2F2BAE4C858D	2017-09-20 06:52:54 +0000	/Applications/Monit.app/Contents/PlugIns/Monit Today.appex
 +    com.apple..NowPlayingWidgetContainer.NowPlayingWidget(1.0)	FC6BB8CB-1BEE-46A9-95D0-72B35F77AC79	2017-09-16 00:26:05 +0000	/System/Library/CoreServices/NowPlayingWidgetContainer.app/Contents/PlugIns/NowPlayingWidget.appex
      com.apple.Safari.DiagnosticExtension(13604)	65F0BDB9-476B-434F-921D-34F940459C49	2017-09-16 00:26:06 +0000	/Applications/Safari.app/Contents/PlugIns/DiagnosticExtension.appex
      com.apple.diagnosticextensions.osx.safari(1.0)	FDF3059C-6640-41E2-B6E0-79FFBDB7F61E	2017-09-16 00:26:04 +0000	/System/Library/PrivateFrameworks/DiagnosticExtensions.framework/PlugIns/osx-Safari.appex
