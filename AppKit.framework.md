@@ -1,0 +1,1 @@
+* Accessing the titlebar: `NSWindow -> _borderView -> _titlebarView (and _titlebarViewController)`
