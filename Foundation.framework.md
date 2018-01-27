@@ -1,0 +1,19 @@
+* All Swift-bridged `Codable`s:
+    * `AffineTransform`
+    * `Calendar`
+    * `CharacterSet`
+    * `Date`
+    * `DateComponents`
+    * `DateInterval`
+    * `Decimal`
+    * `IndexPath`
+    * `IndexSet`
+    * `Locale`
+    * `Measurement`
+    * `Notification`
+    * `PersonNameComponents`
+    * `TimeZone`
+    * `URL`
+    * `URLComponents`
+    * `URLRequest`
+    * `UUID`
