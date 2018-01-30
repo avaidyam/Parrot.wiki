@@ -8,7 +8,9 @@ In researching random things for Parrot, here are some frameworks of note:
 * CoreDuet
 * CoreEmoji
 * CoreNameParser
-* CoreUI*
+* CoreUI*/CoreThemeDefinition
+* CoreTelephony
+* ContactsUI/AddressBookUI
 * DataDetectors*
 * DuetActivityScheduler
 * EmojiFoundation
