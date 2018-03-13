@@ -962,3 +962,6 @@ void -[FaceTime addWindowToUnmanagedSpace:](void * self, void * _cmd, void * arg
     return;
 }
 ```
+
+
+* It turns out `WindowVous` (prefix `WV` in Dock) was the early name for `Expose` and `Mission Control`.
